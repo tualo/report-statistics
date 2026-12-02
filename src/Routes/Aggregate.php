@@ -604,10 +604,7 @@ class Aggregate extends \Tualo\Office\Basic\RouteWrapper
         $having_def = array();
         $leftFields = array();
 
-        $fieldsDefinition[] = [
-            'name' => 'id',
-            'mapping' => '__rowid__',
-        ];
+
 
         foreach ($rows as $l) {
             $item = array(
@@ -836,7 +833,10 @@ class Aggregate extends \Tualo\Office\Basic\RouteWrapper
         }
         $columnsDefinition = $d;
 
-
+        $fieldsDefinition[] = [
+            'name' => '__rowid__',
+            'type' => 'number',
+        ];
         App::result('metaData', [
             'columns' => $columnsDefinition,
             'fields' => $fieldsDefinition,
