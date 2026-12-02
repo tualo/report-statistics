@@ -2,6 +2,7 @@ Ext.define('Tualo.reportStatistics.lazy.models.RemotePivotGrid', {
     extend: 'Ext.app.ViewModel',
     alias: 'viewmodel.tualo-report-statistics-remote-pivotgrid',
     requires: [
+        'Tualo.reportStatistics.lazy.readers.PivotAggregate',
         //  'Tualo.reportStatistics.lazy.controlls.PivotGridAxisModel',
         //  'Tualo.reportStatistics.lazy.controlls.models.PivotGridFilters'
     ],
@@ -30,7 +31,7 @@ Ext.define('Tualo.reportStatistics.lazy.models.RemotePivotGrid', {
                 },
                 url: './report-statistics/aggregate',
                 reader: {
-                    type: 'json',
+                    type: 'tualo-report-statistics-pivot-aggregate',
                     rootProperty: 'data',
                     totalProperty: 'total',
                 }

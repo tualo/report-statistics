@@ -840,7 +840,6 @@ class Aggregate extends \Tualo\Office\Basic\RouteWrapper
         App::result('metaData', [
             'columns' => $columnsDefinition,
             'fields' => $fieldsDefinition,
-            'idProperty' => '__rowid__',
             'messageProperty' => 'msg',
             'rootProperty' => 'data'
         ]);
