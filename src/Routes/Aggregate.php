@@ -842,7 +842,7 @@ class Aggregate extends \Tualo\Office\Basic\RouteWrapper
 
         if (count($agregation_fields) > 0) {
 
-            $pivot_sql = 'select ' . implode(',', $leftFields) . ', ' . implode(',', $agregation_fields) . ', ' . implode(',', $sum_fields) . '  from ' . $temporaryName;
+            $pivot_sql = 'select row_number() over() as __rowid__, ' . implode(',', $leftFields) . ', ' . implode(',', $agregation_fields) . ', ' . implode(',', $sum_fields) . '  from ' . $temporaryName;
             $pivot_sql .= ' group by ' . implode(',', $leftFields) . ' ';
             if (count($having_def) > 0) {
                 $pivot_sql .= ' having ' . implode(' and ', $having_def);
